@@ -3,10 +3,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-API_KEY = os.getenv("TWELVE_DATA_API_KEY")
+api_key = os.getenv("TWELVE_DATA_API_KEY")
 
-if __name__ == "__main__":
-    if API_KEY:
-        print("Key loaded, length:", len(API_KEY))
-    else:
-        print("Key NOT found")
+if not api_key:
+    raise ValueError("API key not found. Check your .env file.")
