@@ -1,0 +1,54 @@
+{
+    "meta": {
+        "symbol": "AMZN",
+        "interval": "1day",
+        "currency": "USD",
+        "exchange_timezone": "America/New_York",
+        "exchange": "NASDAQ",
+        "mic_code": "XNGS",
+        "type": "Common Stock"
+    },
+    "values": [
+        {
+            "datetime": "2026-11-27",
+            "open": "250.45000",
+            "high": "255.28000",
+            "low": "248.45000",
+            "close": "254.12000",
+            "volume": "27263100"
+        },
+        {
+            "datetime": "2026-11-25",
+            "open": "243.13000",
+            "high": "246.56000",
+            "low": "235.96001",
+            "close": "244.42999",
+            "volume": "62479500"
+        },
+        {
+            "datetime": "2026-11-24",
+            "open": "252.28999",
+            "high": "255.56000",
+            "low": "250.53000",
+            "close": "252.28999",
+            "volume": "33920700"
+        },
+        {
+            "datetime": "2026-11-23",
+            "open": "260.26001",
+            "high": "262.48001",
+            "low": "251.25",
+            "close": "255.39000",
+            "volume": "53277400"
+        },
+        {
+            "datetime": "2026-11-20",
+            "open": "253.48000",
+            "high": "259.97000",
+            "low": "245.31000",
+            "close": "246.82001",
+            "volume": "74362600"
+        }
+    ],
+    "status": "ok"
+}
