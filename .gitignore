@@ -3,5 +3,4 @@ __pycache__/
 venv/
 logs/
 *.pyc
-data/raw/
 data/checkpoints.json

@@ -1,0 +1,54 @@
+{
+    "meta": {
+        "symbol": "GOOGL",
+        "interval": "1day",
+        "currency": "USD",
+        "exchange_timezone": "America/New_York",
+        "exchange": "NASDAQ",
+        "mic_code": "XNGS",
+        "type": "Common Stock"
+    },
+    "values": [
+        {
+            "datetime": "2026-11-27",
+            "open": "279.14001",
+            "high": "279.57999",
+            "low": "270.029999",
+            "close": "274.95999",
+            "volume": "22623000"
+        },
+        {
+            "datetime": "2026-11-25",
+            "open": "265.10001",
+            "high": "273.62000",
+            "low": "262.73001",
+            "close": "273.10001",
+            "volume": "41283700"
+        },
+        {
+            "datetime": "2026-11-24",
+            "open": "281.60001",
+            "high": "281.78000",
+            "low": "276.029999",
+            "close": "279.049988",
+            "volume": "33924200"
+        },
+        {
+            "datetime": "2026-11-23",
+            "open": "284.28000",
+            "high": "285.14001",
+            "low": "275.35999",
+            "close": "282.10001",
+            "volume": "44375600"
+        },
+        {
+            "datetime": "2026-11-20",
+            "open": "274.5",
+            "high": "283.14999",
+            "low": "264.22000",
+            "close": "265.29001",
+            "volume": "58330600"
+        }
+    ],
+    "status": "ok"
+}
