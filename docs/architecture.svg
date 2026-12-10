@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 850" width="1600" height="850" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44526e"/></marker></defs>
+<rect width="1600" height="850" fill="#ffffff"/>
+<text x="800" y="48" text-anchor="middle" font-size="30" font-weight="700" fill="#1f2a44">Automated Financial Market Data Pipeline - Architecture</text>
+<text x="800" y="76" text-anchor="middle" font-size="16" fill="#5b6780">API  →  ingestion  →  raw  →  Pandas transformation  →  PostgreSQL analytics  →  checks, SQL and charts</text>
+<rect x="806" y="101" width="753" height="208" rx="16" fill="#eef7f3" stroke="#7fb9a3" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="820" y="305" font-size="13" fill="#3d7a63">PostgreSQL schemas: raw → staging → analytics</text>
+<rect x="55" y="115" width="215" height="160" rx="12" fill="#f1f3f7" stroke="#8a96ad" stroke-width="2"/>
+<text x="162.5" y="145" text-anchor="middle" font-size="18" font-weight="700" fill="#1f2a44">Financial API</text>
+<text x="162.5" y="171" text-anchor="middle" font-size="14" font-weight="600" fill="#3a4660">Twelve Data REST API</text>
+<text x="162.5" y="193" text-anchor="middle" font-size="14" font-weight="400" fill="#3a4660">Daily prices (OHLCV)</text>
+<text x="162.5" y="215" text-anchor="middle" font-size="14" font-weight="400" fill="#3a4660">AAPL, MSFT, GOOGL,</text>
+<text x="162.5" y="237" text-anchor="middle" font-size="14" font-weight="400" fill="#3a4660">NVDA, AMZN</text>
+<rect x="310" y="115" width="215" height="160" rx="12" fill="#e8f0fb" stroke="#3b82c4" stroke-width="2"/>
+<text x="417.5" y="145" text-anchor="middle" font-size="18" font-weight="700" fill="#1f2a44">Ingestion</text>
+<text x="417.5" y="171" text-anchor="middle" font-size="14" font-weight="600" fill="#3a4660">Python: ingestion/</text>
+<text x="417.5" y="193" text-anchor="middle" font-size="14" font-weight="400" fill="#3a4660">Validate HTTP + payload</text>
+<text x="417.5" y="215" text-anchor="middle" font-size="14" font-weight="400" fill="#3a4660">Retry with backoff</text>
+<text x="417.5" y="237" text-anchor="middle" font-size="14" font-weight="400" fill="#3a4660">Incremental (checkpoint)</text>
+<rect x="565" y="115" width="215" height="160" rx="12" fill="#f1f3f7" stroke="#8a96ad" stroke-width="2"/>
+<text x="672.5" y="145" text-anchor="middle" font-size="18" font-weight="700" fill="#1f2a44">Raw files</text>
+<text x="672.5" y="171" text-anchor="middle" font-size="14" font-weight="600" fill="#3a4660">data/raw/*.json</text>
+<text x="672.5" y="193" text-anchor="middle" font-size="14" font-weight="400" fill="#3a4660">Original API JSON</text>
+<text x="672.5" y="215" text-anchor="middle" font-size="14" font-weight="400" fill="#3a4660">Merged, no duplicates</text>
+<rect x="820" y="115" width="215" height="160" rx="12" fill="#e3f4ec" stroke="#2e9e5b" stroke-width="2"/>
+<text x="927.5" y="145" text-anchor="middle" font-size="18" font-weight="700" fill="#1f2a44">Raw layer</text>
+<text x="927.5" y="171" text-anchor="middle" font-size="14" font-weight="600" fill="#3a4660">raw.raw_prices</text>
+<text x="927.5" y="193" text-anchor="middle" font-size="14" font-weight="400" fill="#3a4660">Prices as received</text>
+<text x="927.5" y="215" text-anchor="middle" font-size="14" font-weight="400" fill="#3a4660">Upsert on symbol + date</text>
+<rect x="1075" y="115" width="215" height="160" rx="12" fill="#e8f0fb" stroke="#3b82c4" stroke-width="2"/>
+<text x="1182.5" y="145" text-anchor="middle" font-size="18" font-weight="700" fill="#1f2a44">Transformation</text>
+<text x="1182.5" y="171" text-anchor="middle" font-size="14" font-weight="600" fill="#3a4660">Pandas: transform.py</text>
+<text x="1182.5" y="193" text-anchor="middle" font-size="14" font-weight="400" fill="#3a4660">Clean, dedupe, UTC dates</text>
+<text x="1182.5" y="215" text-anchor="middle" font-size="14" font-weight="400" fill="#3a4660">Returns, MA 7/30/90,</text>
+<text x="1182.5" y="237" text-anchor="middle" font-size="14" font-weight="400" fill="#3a4660">volatility, z-score</text>
+<text x="1182.5" y="259" text-anchor="middle" font-size="14" font-weight="400" fill="#3a4660">→ staging.staging_prices</text>
+<rect x="1330" y="115" width="215" height="160" rx="12" fill="#e3f4ec" stroke="#2e9e5b" stroke-width="2"/>
+<text x="1437.5" y="145" text-anchor="middle" font-size="18" font-weight="700" fill="#1f2a44">Analytics layer</text>
+<text x="1437.5" y="171" text-anchor="middle" font-size="14" font-weight="600" fill="#3a4660">analytics schema</text>
+<text x="1437.5" y="193" text-anchor="middle" font-size="14" font-weight="400" fill="#3a4660">dim_symbol</text>
+<text x="1437.5" y="215" text-anchor="middle" font-size="14" font-weight="400" fill="#3a4660">fact_daily_prices</text>
+<text x="1437.5" y="237" text-anchor="middle" font-size="14" font-weight="400" fill="#3a4660">fact_metrics</text>
+<line x1="272" y1="195.0" x2="307" y2="195.0" stroke="#44526e" stroke-width="2.5" marker-end="url(#arrow)"/>
+<line x1="527" y1="195.0" x2="562" y2="195.0" stroke="#44526e" stroke-width="2.5" marker-end="url(#arrow)"/>
+<line x1="782" y1="195.0" x2="817" y2="195.0" stroke="#44526e" stroke-width="2.5" marker-end="url(#arrow)"/>
+<line x1="1037" y1="195.0" x2="1072" y2="195.0" stroke="#44526e" stroke-width="2.5" marker-end="url(#arrow)"/>
+<line x1="1292" y1="195.0" x2="1327" y2="195.0" stroke="#44526e" stroke-width="2.5" marker-end="url(#arrow)"/>
+<line x1="1437.5" y1="309" x2="1437.5" y2="330" stroke="#44526e" stroke-width="2.5"/>
+<line x1="935" y1="330" x2="1437.5" y2="330" stroke="#44526e" stroke-width="2.5"/>
+<line x1="935" y1="330" x2="935" y2="358" stroke="#44526e" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="830" y="360" width="215" height="110" rx="12" fill="#f4ecfa" stroke="#9b5fc0" stroke-width="2"/>
+<text x="937.5" y="390" text-anchor="middle" font-size="18" font-weight="700" fill="#1f2a44">Data-quality checks</text>
+<text x="937.5" y="416" text-anchor="middle" font-size="14" font-weight="600" fill="#3a4660">dq_checks.py</text>
+<text x="937.5" y="438" text-anchor="middle" font-size="14" font-weight="400" fill="#3a4660">nulls, duplicates, gaps,</text>
+<text x="937.5" y="460" text-anchor="middle" font-size="14" font-weight="400" fill="#3a4660">outliers, freshness</text>
+<line x1="1180" y1="330" x2="1180" y2="358" stroke="#44526e" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="1075" y="360" width="215" height="110" rx="12" fill="#f4ecfa" stroke="#9b5fc0" stroke-width="2"/>
+<text x="1182.5" y="390" text-anchor="middle" font-size="18" font-weight="700" fill="#1f2a44">Analytical SQL</text>
+<text x="1182.5" y="416" text-anchor="middle" font-size="14" font-weight="600" fill="#3a4660">analytics_queries.sql</text>
+<text x="1182.5" y="438" text-anchor="middle" font-size="14" font-weight="400" fill="#3a4660">Window functions</text>
+<text x="1182.5" y="460" text-anchor="middle" font-size="14" font-weight="400" fill="#3a4660">and CTEs</text>
+<line x1="1425" y1="330" x2="1425" y2="358" stroke="#44526e" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="1320" y="360" width="215" height="110" rx="12" fill="#f4ecfa" stroke="#9b5fc0" stroke-width="2"/>
+<text x="1427.5" y="390" text-anchor="middle" font-size="18" font-weight="700" fill="#1f2a44">Visualization</text>
+<text x="1427.5" y="416" text-anchor="middle" font-size="14" font-weight="600" fill="#3a4660">visualize.py (Plotly)</text>
+<text x="1427.5" y="438" text-anchor="middle" font-size="14" font-weight="400" fill="#3a4660">Price + moving averages,</text>
+<text x="1427.5" y="460" text-anchor="middle" font-size="14" font-weight="400" fill="#3a4660">volume, returns</text>
+<rect x="55" y="360" width="700" height="110" rx="12" fill="#f1f3f7" stroke="#8a96ad" stroke-width="2"/>
+<text x="405.0" y="390" text-anchor="middle" font-size="18" font-weight="700" fill="#1f2a44">Logging and run tracking</text>
+<text x="405.0" y="416" text-anchor="middle" font-size="14" font-weight="600" fill="#3a4660">analytics.pipeline_runs: status, rows extracted / loaded, error message</text>
+<text x="405.0" y="438" text-anchor="middle" font-size="14" font-weight="400" fill="#3a4660">logs/pipeline.log and logs/ingestion.log: execution log</text>
+<text x="405.0" y="460" text-anchor="middle" font-size="14" font-weight="400" fill="#3a4660">Every DAG run is recorded, failed runs keep the error text</text>
+<rect x="40" y="500" width="1520" height="190" rx="16" fill="#fff4e3" stroke="#e8a33d" stroke-width="2.5"/>
+<text x="64" y="534" font-size="21" font-weight="700" fill="#8a5a10">Apache Airflow Orchestration  -  DAG: market_pipeline</text>
+<text x="1536" y="534" text-anchor="end" font-size="14" fill="#8a5a10">Runs weekdays 22:00 UTC  ·  3 retries with exponential backoff  ·  failure callback marks the run as failed</text>
+<rect x="62" y="570" width="185" height="82" rx="10" fill="#ffffff" stroke="#e8a33d" stroke-width="2"/>
+<text x="154.5" y="603" text-anchor="middle" font-size="18" font-weight="700" fill="#1f2a44">start_run</text>
+<text x="154.5" y="628" text-anchor="middle" font-size="12.5" fill="#5b6780">load.start_pipeline_run</text>
+<line x1="249" y1="611.0" x2="274" y2="611.0" stroke="#b9761a" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="277" y="570" width="185" height="82" rx="10" fill="#ffffff" stroke="#e8a33d" stroke-width="2"/>
+<text x="369.5" y="603" text-anchor="middle" font-size="18" font-weight="700" fill="#1f2a44">extract</text>
+<text x="369.5" y="628" text-anchor="middle" font-size="12.5" fill="#5b6780">extract.run_extraction</text>
+<line x1="464" y1="611.0" x2="489" y2="611.0" stroke="#b9761a" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="492" y="570" width="185" height="82" rx="10" fill="#ffffff" stroke="#e8a33d" stroke-width="2"/>
+<text x="584.5" y="603" text-anchor="middle" font-size="18" font-weight="700" fill="#1f2a44">validate</text>
+<text x="584.5" y="628" text-anchor="middle" font-size="12.5" fill="#5b6780">transform.parse_api_payload</text>
+<line x1="679" y1="611.0" x2="704" y2="611.0" stroke="#b9761a" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="707" y="570" width="185" height="82" rx="10" fill="#ffffff" stroke="#e8a33d" stroke-width="2"/>
+<text x="799.5" y="603" text-anchor="middle" font-size="18" font-weight="700" fill="#1f2a44">load_raw</text>
+<text x="799.5" y="628" text-anchor="middle" font-size="12.5" fill="#5b6780">load.load_raw_prices</text>
+<line x1="894" y1="611.0" x2="919" y2="611.0" stroke="#b9761a" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="922" y="570" width="185" height="82" rx="10" fill="#ffffff" stroke="#e8a33d" stroke-width="2"/>
+<text x="1014.5" y="603" text-anchor="middle" font-size="18" font-weight="700" fill="#1f2a44">transform</text>
+<text x="1014.5" y="628" text-anchor="middle" font-size="12.5" fill="#5b6780">transform.transform</text>
+<line x1="1109" y1="611.0" x2="1134" y2="611.0" stroke="#b9761a" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="1137" y="570" width="185" height="82" rx="10" fill="#ffffff" stroke="#e8a33d" stroke-width="2"/>
+<text x="1229.5" y="603" text-anchor="middle" font-size="18" font-weight="700" fill="#1f2a44">load_clean</text>
+<text x="1229.5" y="628" text-anchor="middle" font-size="12.5" fill="#5b6780">staging → analytics upsert</text>
+<line x1="1324" y1="611.0" x2="1349" y2="611.0" stroke="#b9761a" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="1352" y="570" width="185" height="82" rx="10" fill="#ffffff" stroke="#e8a33d" stroke-width="2"/>
+<text x="1444.5" y="603" text-anchor="middle" font-size="18" font-weight="700" fill="#1f2a44">dq_checks</text>
+<text x="1444.5" y="628" text-anchor="middle" font-size="12.5" fill="#5b6780">dq_checks.run_all_checks</text>
+<text x="800" y="676" text-anchor="middle" font-size="13.5" fill="#8a5a10">Each task calls the code written by the team and runs the steps in order; a failed task stops the run.</text>
+<line x1="415" y1="498" x2="415" y2="472" stroke="#b9761a" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+<text x="428" y="488" font-size="12.5" fill="#8a5a10">records every run</text>
+<rect x="40" y="722" width="1520" height="102" rx="16" fill="#eef2f7" stroke="#8a96ad" stroke-width="2"/>
+<text x="64" y="752" font-size="19" font-weight="700" fill="#1f2a44">Docker Compose  (docker-compose.yml)</text>
+<rect x="64" y="764" width="725" height="50" rx="12" fill="#ffffff" stroke="#8a96ad" stroke-width="2"/>
+<text x="426.5" y="794" text-anchor="middle" font-size="18" font-weight="700" fill="#1f2a44"></text>
+<rect x="811" y="764" width="725" height="50" rx="12" fill="#ffffff" stroke="#8a96ad" stroke-width="2"/>
+<text x="1173.5" y="794" text-anchor="middle" font-size="18" font-weight="700" fill="#1f2a44"></text>
+<text x="426" y="795" text-anchor="middle" font-size="14" fill="#3a4660"><tspan font-weight="700">airflow</tspan> container: Airflow 2.10.5, UI on port 8080, runs the DAG and the Python code</text>
+<text x="1173" y="795" text-anchor="middle" font-size="14" fill="#3a4660"><tspan font-weight="700">postgres</tspan> container: PostgreSQL 16, schema.sql applied on first start, port 5433</text>
+</svg>
